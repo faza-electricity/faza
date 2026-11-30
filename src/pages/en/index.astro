@@ -1,0 +1,60 @@
+---
+// English landing page (/en) — used as the Google Ads landing page.
+// Same design as the Georgian main page. No automatic language redirect.
+import '../../styles/global.css';
+import GtmHead from '../../components/GtmHead.astro';
+import GtmBody from '../../components/GtmBody.astro';
+import { SITE, WHATSAPP, WA_ICON } from '../../config';
+const URL_EN=`${SITE}en`;
+const wa=WA_ICON;
+const services=[
+ ['Electrical installation','Complete electrical installation for apartments and private houses, including new builds and renovations.'],
+ ['Electrical panel assembly','Assembly of distribution panels, installation of circuit breakers and earthing (grounding) systems.'],
+ ['Lighting installation','Installation of chandeliers, wall and ceiling lights, and linear LED lighting.'],
+ ['Sockets & switches','Wiring, installation and replacement of sockets and light switches.'],
+ ['Rewiring','Replacing old wiring in apartments and houses with new, safe wiring.'],
+ ['Diagnostics & repair','Finding and fixing electrical faults, plus small electrical jobs.']];
+const photos=[["interior","Lighting in a living space"],["finished-panel","Finished electrical panel"],["lighting","Linear lighting"],["sockets","Socket and network outlet installation"],["chandelier","Chandelier installation"],["project-panel-6","Circuit breaker installation"]];
+const schema={'@context':'https://schema.org','@type':'Electrician',name:'Faza',alternateName:'ფაზა',url:URL_EN,logo:`${SITE}images/faza-logo.webp`,image:[`${SITE}images/og-image.jpg`,`${SITE}images/finished-panel.webp`],description:'Electrical installation and repair in Tbilisi and nearby: wiring, electrical panels, lighting, sockets and switches.',telephone:'+995597301941',address:{'@type':'PostalAddress',addressLocality:'Tbilisi',addressCountry:'GE'},areaServed:['Tbilisi','Mtskheta','Tskneti','Kiketi'],knowsLanguage:['ka','ru']};
+---
+<!doctype html>
+<html lang="en"><head>
+ <GtmHead/>
+ <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#073969"/>
+ <title>Faza – Electrician in Tbilisi | Electrical Installation & Repair</title>
+ <meta name="description" content="Faza – electrician in Tbilisi with 20+ years of experience. Electrical installation, panel assembly, lighting, sockets & switches, rewiring, diagnostics and repair for apartments and private houses."/>
+ <meta property="og:title" content="Faza – Electrician in Tbilisi"/><meta property="og:description" content="Electrical installation and repair for apartments and private houses in Tbilisi and nearby."/><meta property="og:type" content="website"/><meta property="og:locale" content="en_US"/>
+ <link rel="canonical" href={URL_EN}/><link rel="alternate" hreflang="ka" href={SITE}/><link rel="alternate" hreflang="en" href={URL_EN}/><link rel="alternate" hreflang="x-default" href={SITE}/>
+ <meta property="og:url" content={URL_EN}/><meta property="og:image" content={`${SITE}images/og-image.jpg`}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Faza – Electrician in Tbilisi"/><meta name="twitter:card" content="summary_large_image"/>
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="preload" href="/fonts/noto-latin.woff2" as="font" type="font/woff2" crossorigin/>
+ <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+</head><body>
+ <GtmBody/>
+ <a class="skip-link" href="#main">Skip to main content</a>
+ <header class="header header-lang"><div class="container header-inner">
+  <a class="logo" href="/en" aria-label="Faza – home"><img src="/images/faza-logo.webp" width="400" height="149" alt="Faza logo – house and lightning bolt"/></a>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#work">Our work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="lang-switch" href="/" hreflang="ka" lang="ka">ქართულად →</a>
+  <a class="header-whatsapp" href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={wa}/></svg><span>WhatsApp</span></a>
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+ </div><nav id="mobile-nav" class="mobile-nav container" aria-label="Mobile navigation" hidden><a href="#services">Services</a><a href="#work">Our work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="/" hreflang="ka" lang="ka">ქართულად →</a></nav></header>
+ <main id="main">
+  <section class="hero"><div class="container hero-grid"><div><p class="location">Tbilisi, Georgia</p><h1>Faza – Electrician<br/>in Tbilisi</h1><p class="hero-description">Electrical installation and repair for apartments and private houses — from new wiring to lighting installation.</p><p class="hero-experience"><span aria-hidden="true">✓</span><span class="experience-text">20+ years of hands-on experience</span></p><p class="hero-experience hero-area"><span aria-hidden="true">✓</span><span class="experience-text">Tbilisi and nearby</span></p><div class="hero-actions"><a class="button button-blue" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={wa}/></svg> WhatsApp</a><a class="button button-outline" href="tel:+995597301941"><span aria-hidden="true">☎</span> Call us</a></div><p class="hero-lang-note">We speak Georgian and Russian — for English, message us on WhatsApp.</p></div><div class="hero-photo"><img src="/images/interior.webp" width="1018" height="1606" alt="Lighting installed by Faza in a living space" fetchpriority="high"/><p>A finished Faza project</p></div></div></section>
+  <div class="benefits"><div class="container benefits-grid"><div><strong>20+ years</strong><span>hands-on experience</span></div><div><strong>Team of 3</strong><span>for small jobs and full projects</span></div><div><strong>Full service</strong><span>from planning to final installation</span></div></div></div>
+  <section class="section container" id="services"><div class="section-heading"><h2>Our services</h2><p>We handle everything from small jobs to the complete electrical installation of an apartment or private house.</p></div><div class="services-grid">{services.map(([title,description])=><article class="service"><span class="service-check" aria-hidden="true">✓</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div><div class="service-help"><p>Not sure what you need? Message us on WhatsApp with a few photos and we'll take a look.</p><a class="service-help-contact" href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp<small>597 301 941</small></a></div></section>
+  <section class="work-section section" id="work"><div class="container"><div class="section-heading"><h2>Our work</h2><p>Photos from our projects. Tap a photo to enlarge it.</p></div><div class="gallery">{photos.map(([src,title])=><button class="project" data-image={`/images/${src}.webp`} data-title={title} aria-label={`${title} – enlarge photo`}><div class="project-image"><img src={`/images/${src}.webp`} alt={title} loading="lazy" width="900" height="1100"/><span class="zoom-label" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></span></div><span class="project-caption">{title}</span></button>)}</div></div></section>
+  <section class="section container about" id="about"><div class="about-image"><img src="/images/panel.webp" width="1600" height="900" alt="Electrical panel assembly in progress" loading="lazy"/></div><div class="about-copy"><h2>Faza – a team of experienced electricians</h2><p>We are a team of 3 with more than 20 years of hands-on experience. We work in apartments and private houses, both new builds and renovations.</p><p>We work from electrical plans and technical drawings. The price is agreed after we see the site and the scope of work.</p><ul><li>Tbilisi, Mtskheta, Tskneti and Kiketi</li><li>On-site visit before the job</li><li>We speak Georgian and Russian</li></ul></div></section>
+  <section class="how-section"><div class="container section"><h2>How it works</h2><ol class="steps"><li><span>1</span><div><h3>Get in touch</h3><p>Message us on WhatsApp and tell us what you need. Photos of the site help.</p></div></li><li><span>2</span><div><h3>Agree on the job</h3><p>We look at the site and agree on the scope of work and the price.</p></div></li><li><span>3</span><div><h3>We do the work</h3><p>Once everything is agreed, we carry out the electrical work.</p></div></li></ol></div></section>
+  <section class="contact-section section" id="contact"><div class="container"><div class="section-heading"><h2>Contact us</h2><p>We speak Georgian and Russian — for English, message us on WhatsApp.</p></div><div class="contact-layout"><div class="contact-people"><div class="contact-person"><h3>Merab</h3><a href="tel:+995597301941" aria-label="Call Merab: +995 597 301 941">597 301 941</a><span>Tap the number to call</span></div><div class="contact-person"><h3>Rezo</h3><a href="tel:+995511749829" aria-label="Call Rezo: +995 511 749 829">511 749 829</a><span>Tap the number to call</span></div></div><div class="contact-message"><h3>Prefer to write in English?</h3><p>Message us on WhatsApp. You can also send photos of the site.</p><a class="button button-white" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={wa}/></svg> Message us on WhatsApp</a></div></div><p class="contact-area">We work in Tbilisi and nearby, including Mtskheta, Tskneti and Kiketi.</p></div></section>
+ </main>
+ <footer class="footer"><div class="container"><span>© {new Date().getFullYear()} Faza · Electrical installation services · <a href="/" hreflang="ka" lang="ka">ქართულად →</a></span><a href="#">Back to top ↑</a></div></footer>
+ <dialog class="lightbox" aria-label="Project photo"><div class="lightbox-bar"><p></p><button aria-label="Close photo">Close ×</button></div><img alt=""/></dialog>
+ <script>
+  const toggle=document.querySelector<HTMLButtonElement>('.menu-toggle')!;const menu=document.querySelector<HTMLElement>('#mobile-nav')!;
+  toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');menu.hidden=!open;});
+  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');}));
+  const dialog=document.querySelector<HTMLDialogElement>('.lightbox')!;
+  document.querySelectorAll<HTMLButtonElement>('.project').forEach(button=>button.addEventListener('click',()=>{const img=dialog.querySelector('img')!;img.src=button.dataset.image!;img.alt=button.querySelector('img')!.alt;dialog.querySelector('p')!.textContent=button.dataset.title!;dialog.showModal();}));
+  dialog.querySelector('button')!.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+ </script>
+</body></html>
