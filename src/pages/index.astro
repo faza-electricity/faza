@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import GtmHead from '../components/GtmHead.astro';
 import GtmBody from '../components/GtmBody.astro';
-import { SITE, WA_ICON } from '../config';
+import { SITE, WA_ICON, INSTAGRAM, IG_ICON } from '../config';
 const services=[
  ['სრული ელექტროგაყვანილობა','ბინებისა და კერძო სახლების სრული ელექტრომონტაჟი. ახალი გაყვანილობის მოწყობა და ძველის შეცვლა.'],
  ['ელექტროფარის აწყობა','ელექტროფარის აწყობა, ავტომატების მონტაჟი და დამიწების სისტემის მოწყობა.'],
@@ -30,7 +30,8 @@ const schema={'@context':'https://schema.org','@type':'Electrician',name:'ფა
  <header class="header"><div class="container header-inner">
   <a class="logo" href="#" aria-label="ფაზა — მთავარი"><img src="/images/faza-logo.webp" width="400" height="149" alt="ფაზას ლოგო — სახლი და ელვა"/></a>
   <nav class="desktop-nav" aria-label="მთავარი ნავიგაცია"><a href="#services">მომსახურება</a><a href="#work">ნამუშევრები</a><a href="#about">ჩვენ შესახებ</a><a href="#contact">კონტაქტი</a></nav>
-  <a class="header-whatsapp" href="https://wa.me/995597301941" target="_blank" rel="noopener noreferrer" aria-label="მოგვწერეთ WhatsApp-ზე"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={wa}/></svg><span>WhatsApp</span></a>
+  <div class="header-actions"><a class="header-instagram" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="ფაზა Instagram-ზე"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IG_ICON}/></a>
+   <a class="header-whatsapp" href="https://wa.me/995597301941" target="_blank" rel="noopener noreferrer" aria-label="მოგვწერეთ WhatsApp-ზე"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={wa}/></svg><span>WhatsApp</span></a></div>
   <button class="menu-toggle" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>მენიუ</span></button>
  </div><nav id="mobile-nav" class="mobile-nav container" aria-label="მობილური ნავიგაცია" hidden><a href="#services">მომსახურება</a><a href="#work">ნამუშევრები</a><a href="#about">ჩვენ შესახებ</a><a href="#contact">კონტაქტი</a></nav></header>
  <main id="main">
@@ -42,7 +43,7 @@ const schema={'@context':'https://schema.org','@type':'Electrician',name:'ფა
   <section class="how-section"><div class="container section"><h2>როგორ დავიწყოთ?</h2><ol class="steps"><li><span>1</span><div><h3>დაგვიკავშირდით</h3><p>დაგვირეკეთ ან მოგვწერეთ WhatsApp-ზე და მოგვიყევით, რა გჭირდებათ.</p></div></li><li><span>2</span><div><h3>შევათანხმოთ სამუშაო</h3><p>გავეცნობით ობიექტს და შევათანხმებთ სამუშაოს მოცულობასა და ღირებულებას.</p></div></li><li><span>3</span><div><h3>დავიწყოთ მუშაობა</h3><p>შეთანხმების შემდეგ შევასრულებთ საჭირო ელექტროსამონტაჟო სამუშაოებს.</p></div></li></ol></div></section>
   <section class="contact-section section" id="contact"><div class="container"><div class="section-heading"><h2>დაგვიკავშირდით</h2><p>ელექტრიკოსი გჭირდებათ? დაგვირეკეთ ან მოგვწერეთ — განვიხილოთ თქვენი სამუშაო.</p></div><div class="contact-layout"><div class="contact-people"><div class="contact-person"><h3>მერაბი</h3><a href="tel:+995597301941" aria-label="დაურეკეთ მერაბს: 597 301 941">597 301 941</a><span>დააჭირეთ ნომერს დასარეკად</span></div><div class="contact-person"><h3>რეზო</h3><a href="tel:+995511749829" aria-label="დაურეკეთ რეზოს: 511 749 829">511 749 829</a><span>დააჭირეთ ნომერს დასარეკად</span></div></div><div class="contact-message"><h3>გირჩევნიათ მოგვწეროთ?</h3><p>მოგვწერეთ WhatsApp-ზე. შეგიძლიათ გამოგვიგზავნოთ ობიექტის ფოტოებიც.</p><a class="button button-white" href="https://wa.me/995597301941" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={wa}/></svg> მოგვწერეთ WhatsApp-ზე</a></div></div><p class="contact-area">ვმუშაობთ თბილისში და მის შემოგარენში, მათ შორის მცხეთაში, წყნეთსა და კიკეთში.</p></div></section>
  </main>
- <footer class="footer"><div class="container"><span>© {new Date().getFullYear()} ფაზა · ელექტროსამონტაჟო მომსახურება</span><a href="#">დასაწყისში დაბრუნება ↑</a></div></footer>
+ <footer class="footer"><div class="container"><span>© {new Date().getFullYear()} ფაზა · ელექტროსამონტაჟო მომსახურება</span><a class="footer-instagram" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="ფაზა Instagram-ზე"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IG_ICON}/>Instagram</a><a href="#">დასაწყისში დაბრუნება ↑</a></div></footer>
  <dialog class="lightbox" aria-label="სამუშაოს ფოტო"><div class="lightbox-bar"><p></p><button aria-label="ფოტოს დახურვა">დახურვა ×</button></div><img alt=""/></dialog>
  <script>
   const toggle=document.querySelector<HTMLButtonElement>('.menu-toggle')!;const menu=document.querySelector<HTMLElement>('#mobile-nav')!;
