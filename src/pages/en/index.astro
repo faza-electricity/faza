@@ -4,7 +4,7 @@
 import '../../styles/global.css';
 import GtmHead from '../../components/GtmHead.astro';
 import GtmBody from '../../components/GtmBody.astro';
-import { SITE, WHATSAPP, WA_ICON } from '../../config';
+import { SITE, WHATSAPP, WA_ICON, INSTAGRAM, IG_ICON } from '../../config';
 const URL_EN=`${SITE}en`;
 const wa=WA_ICON;
 const services=[
@@ -34,8 +34,9 @@ const schema={'@context':'https://schema.org','@type':'Electrician',name:'Faza',
  <header class="header header-lang"><div class="container header-inner">
   <a class="logo" href="/en" aria-label="Faza – home"><img src="/images/faza-logo.webp" width="400" height="149" alt="Faza logo – house and lightning bolt"/></a>
   <nav class="desktop-nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#work">Our work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <a class="lang-switch" href="/" hreflang="ka" lang="ka">ქართულად →</a>
-  <a class="header-whatsapp" href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={wa}/></svg><span>WhatsApp</span></a>
+  <div class="header-actions"><a class="lang-switch" href="/" hreflang="ka" lang="ka">ქართულად →</a>
+   <a class="header-instagram" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Faza on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IG_ICON}/></a>
+   <a class="header-whatsapp" href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={wa}/></svg><span>WhatsApp</span></a></div>
   <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
  </div><nav id="mobile-nav" class="mobile-nav container" aria-label="Mobile navigation" hidden><a href="#services">Services</a><a href="#work">Our work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="/" hreflang="ka" lang="ka">ქართულად →</a></nav></header>
  <main id="main">
@@ -47,7 +48,7 @@ const schema={'@context':'https://schema.org','@type':'Electrician',name:'Faza',
   <section class="how-section"><div class="container section"><h2>How it works</h2><ol class="steps"><li><span>1</span><div><h3>Get in touch</h3><p>Message us on WhatsApp and tell us what you need. Photos of the site help.</p></div></li><li><span>2</span><div><h3>Agree on the job</h3><p>We look at the site and agree on the scope of work and the price.</p></div></li><li><span>3</span><div><h3>We do the work</h3><p>Once everything is agreed, we carry out the electrical work.</p></div></li></ol></div></section>
   <section class="contact-section section" id="contact"><div class="container"><div class="section-heading"><h2>Contact us</h2><p>We speak Georgian and Russian — for English, message us on WhatsApp.</p></div><div class="contact-layout"><div class="contact-people"><div class="contact-person"><h3>Merab</h3><a href="tel:+995597301941" aria-label="Call Merab: +995 597 301 941">597 301 941</a><span>Tap the number to call</span></div><div class="contact-person"><h3>Rezo</h3><a href="tel:+995511749829" aria-label="Call Rezo: +995 511 749 829">511 749 829</a><span>Tap the number to call</span></div></div><div class="contact-message"><h3>Prefer to write in English?</h3><p>Message us on WhatsApp. You can also send photos of the site.</p><a class="button button-white" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={wa}/></svg> Message us on WhatsApp</a></div></div><p class="contact-area">We work in Tbilisi and nearby, including Mtskheta, Tskneti and Kiketi.</p></div></section>
  </main>
- <footer class="footer"><div class="container"><span>© {new Date().getFullYear()} Faza · Electrical installation services · <a href="/" hreflang="ka" lang="ka">ქართულად →</a></span><a href="#">Back to top ↑</a></div></footer>
+ <footer class="footer"><div class="container"><span>© {new Date().getFullYear()} Faza · Electrical installation services · <a href="/" hreflang="ka" lang="ka">ქართულად →</a></span><a class="footer-instagram" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Faza on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={IG_ICON}/>Instagram</a><a href="#">Back to top ↑</a></div></footer>
  <dialog class="lightbox" aria-label="Project photo"><div class="lightbox-bar"><p></p><button aria-label="Close photo">Close ×</button></div><img alt=""/></dialog>
  <script>
   const toggle=document.querySelector<HTMLButtonElement>('.menu-toggle')!;const menu=document.querySelector<HTMLElement>('#mobile-nav')!;
